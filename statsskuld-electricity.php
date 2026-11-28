@@ -3,7 +3,7 @@
  * Plugin Name: Statsskuld Electricity
  * Plugin URI: https://github.com/oden-wq/statsskuld-electricity
  * Description: Customizable European day-ahead electricity prices, charts and delivery-area selection.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 6.4
  * Requires PHP: 8.0
  * Author: Statsskuld.se
@@ -58,8 +58,8 @@ add_shortcode('statsskuld_electricity', function ($attributes) {
     $sv = $a['language'] === 'sv'; $zone = strtoupper($a['zone']);
     if (!preg_match('/^[A-Z0-9-]{2,12}$/D', $zone)) $zone = 'SE3';
     $s = sse_snapshot($zone, 'today');
-    wp_enqueue_style('sse', plugins_url('assets/electricity.css', __FILE__), [], '1.0.0');
-    wp_enqueue_script('sse', plugins_url('assets/electricity.js', __FILE__), [], '1.0.0', true);
+    wp_enqueue_style('sse', plugins_url('assets/electricity.css', __FILE__), [], '1.0.1');
+    wp_enqueue_script('sse', plugins_url('assets/electricity.js', __FILE__), [], '1.0.1', true);
     $accent = sanitize_hex_color($a['accent']) ?: '#166534';
     $theme = $a['theme'] === 'dark' ? 'dark' : 'light';
     ob_start(); ?>
@@ -72,7 +72,7 @@ add_shortcode('statsskuld_electricity', function ($attributes) {
     <div class="sse-content" hidden><div class="sse-hero"><span class="sse-hero-label"></span><strong class="sse-price"></strong><span class="sse-unit"></span><small class="sse-current-time"></small></div><div class="sse-stats"></div><div class="sse-chart" role="img"></div><p class="sse-date"></p><details><summary><?php echo $sv ? 'Alla intervall' : 'All intervals'; ?></summary><div class="sse-table-wrap"><table><thead><tr><th><?php echo $sv ? 'Tid' : 'Time'; ?></th><th><?php echo $sv ? 'Pris' : 'Price'; ?></th></tr></thead><tbody></tbody></table></div></details></div>
     <p class="sse-disclosure"><?php echo $sv ? 'Dagen-före-pris på elbörsen. Moms, elskatt, elnät och leverantörspåslag ingår inte. Priser i områdets publicerade valuta, utan valutaväxling.' : 'Day-ahead wholesale prices. Excludes VAT, energy tax, grid fees and supplier charges. Original published currency; no currency conversion.'; ?></p>
     <small class="sse-source">ENTSO-E · Statsskuld</small>
-    <?php if (!empty(get_option('sse_options', [])['credit'])): ?><a class="sse-credit" href="https://statsskuld.se/elpriser"><?php echo $sv ? 'Mer om elpriser på Statsskuld.se' : 'Explore electricity prices at Statsskuld.se'; ?></a><?php endif; ?>
+    <?php if (!empty(get_option('sse_options', [])['credit'])): ?><a class="sse-credit" href="https://statsskuld.se/elpris"><?php echo $sv ? 'Mer om elpriser på Statsskuld.se' : 'Explore electricity prices at Statsskuld.se'; ?></a><?php endif; ?>
     <noscript><?php echo $sv ? 'Aktivera JavaScript för att visa diagram och priser.' : 'Enable JavaScript to display prices and charts.'; ?></noscript></section>
     <?php return ob_get_clean();
 });

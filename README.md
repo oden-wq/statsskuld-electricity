@@ -1,6 +1,6 @@
 # Statsskuld Electricity
 
-A lightweight WordPress electricity-price explorer by [Statsskuld.se](https://statsskuld.se/elpriser): European bidding zones, clear day-ahead charts, Swedish and English, and styling that fits your website.
+A lightweight WordPress electricity-price explorer by [Statsskuld.se](https://statsskuld.se/elpris): European bidding zones, clear day-ahead charts, Swedish and English, and styling that fits your website.
 
 ![Electricity explorer](docs/images/screenshot-1.png)
 
@@ -39,7 +39,7 @@ With administrator consent, your WordPress server fetches selected area/day data
 
 ## Media and status
 
-[Demo film](https://github.com/oden-wq/statsskuld-electricity/releases/download/v1.0.0/statsskuld-electricity-demo.mp4) · [Swedish installation guide](docs/SVENSKA.md)
+[Demo film](https://github.com/oden-wq/statsskuld-electricity/releases/download/v1.0.1/statsskuld-electricity-demo.mp4) · [Swedish installation guide](docs/SVENSKA.md)
 
 ![Dark English theme](docs/images/screenshot-2.png)
 
@@ -47,6 +47,6 @@ GitHub installation is available independently of WordPress.org. **Not yet liste
 
 ## Development
 
-No build tool is required for the shipped JS/CSS. `python3 scripts/build.py` creates the installable ZIP. Tests: `node tests/math.cjs` and `php tests/snapshot.php`. Release 1.0.0 was installed and tested on WordPress 7.1.5 and passed official Plugin Check.
+No build tool is required for the shipped JS/CSS. `python3 scripts/build.py` creates the installable ZIP. Tests: `node tests/math.cjs` and `php tests/snapshot.php`. Release 1.0.1 was installed and tested on WordPress 7.1.5 and passed official Plugin Check.
 
 GPL-2.0-or-later. See LICENSE.
