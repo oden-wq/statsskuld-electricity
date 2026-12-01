@@ -4,7 +4,7 @@ Tags: electricity, energy, spot price, chart
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,5 +46,10 @@ The source currency is shown explicitly. ENTSO-E commonly publishes EUR/MWh, inc
 2. English dark theme with configurable accent and European area selection.
 
 == Changelog ==
+
+= 1.0.2 =
+* Use distinctive product prefixes to prevent conflicts with other plugins.
+* Preserve existing service consent and source-link settings during upgrades.
+
 = 1.0.1 =
 Initial release.
